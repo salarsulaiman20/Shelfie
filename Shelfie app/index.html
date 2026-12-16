@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelfie</title>
+<meta name="claude:search" content="Shelfie is a working mobile web app for students to track their reading progress and borrow books from classmates. You can update the page you reached, add a book to your reading list, browse books other students share and send a borrow request. It uses warm cream paper colours, denim blue buttons and a cut-out paper letter logo, like a reading tracker or book swap app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F1E9;--sf:#F1E9DC;--wh:#FFFDF8;--ln:#E6DCCB;--ink:#1E1A17;--mu:#7A6E62;--pr:#3C5E9A;--prd:#2B4677;--ps:#DCE6F2;--ac:#E2AE4A;--ok:#5E7A3A;--er:#A8312E;color-scheme:light}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#E9E2D6;color:var(--ink);font:15px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;min-height:100%;background:var(--bg);position:relative;display:flex;flex-direction:column}
+@media(min-width:600px){body{align-items:center;padding:24px}.app{height:860px;min-height:0;border-radius:36px;overflow:hidden;box-shadow:0 20px 60px rgba(30,26,23,.18)}}
+main{flex:1;overflow-y:auto;padding:20px 16px 24px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:24px;font-weight:700;line-height:1.15;margin:0}
+.lab{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:4px 0 -6px}
+.mut{color:var(--mu);font-size:13px}
+.back{background:none;border:0;padding:6px 0;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;align-self:flex-start;min-height:44px}
+.btn{display:block;width:100%;min-height:52px;border-radius:10px;border:0;background:var(--pr);color:var(--wh);font:600 16px "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:background .15s}
+.btn:active{background:var(--prd)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.sec{background:var(--wh);color:var(--pr);border:1.5px solid var(--pr)}
+.btn.sec:active{background:var(--ps)}
+.card{background:var(--wh);border:1px solid var(--ln);border-radius:14px;padding:14px;display:flex;gap:16px;align-items:center}
+.card.hero{background:var(--pr);border-color:var(--pr);color:var(--wh)}
+.cov{width:60px;height:86px;flex:none}
+.big .cov{width:66px;height:96px}
+.t{font-weight:600;font-size:17px;line-height:1.2}
+.d{font-size:13px;color:var(--pr)}
+.hero .d{color:var(--ps)}
+.bar{height:8px;border-radius:9px;background:var(--ln);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pr);border-radius:9px;transition:width .4s}
+.row{background:var(--wh);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit;min-height:60px}
+.row .sw{width:34px;height:48px;flex:none}
+.row .chev{margin-left:auto;color:var(--ln);font-size:22px}
+.row.sel{border:1.5px solid var(--pr)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 20px;border-radius:22px;border:1.5px solid var(--pr);background:var(--wh);color:var(--pr);font:600 12px "Plus Jakarta Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.chip.on{background:var(--pr);color:var(--wh)}
+.in{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--ln);background:var(--wh);padding:0 14px;font:16px "Plus Jakarta Sans",sans-serif;color:var(--pr)}
+.in:focus{outline:2px solid var(--pr);outline-offset:1px}
+.in.bad{border:1.5px solid var(--er)}
+.err{display:flex;gap:6px;align-items:center;color:var(--er);font-size:13px;margin-top:6px}
+.err b{width:16px;height:16px;border-radius:50%;background:var(--er);color:#fff;font-size:11px;display:grid;place-items:center}
+.ban{white-space:pre-line;background:var(--sf);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;animation:pop .3s}
+.ban i{width:22px;height:22px;border-radius:50%;background:var(--pr);flex:none}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.shelf div{aspect-ratio:2/2.8}
+nav{display:flex;justify-content:space-around;background:var(--wh);border:1px solid var(--ln);border-radius:16px;margin:0 16px 14px;padding:6px 4px}
+nav button{background:none;border:0;font:12px "Plus Jakarta Sans",sans-serif;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;min-height:48px;justify-content:center;cursor:pointer}
+nav button.on{color:var(--pr)}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.logo{display:flex;align-items:center;gap:8px}
+.logo .ic{width:32px;height:34px;border:2px solid var(--ink);background:var(--wh);padding:3px;transform:rotate(-4deg);display:flex;align-items:flex-end;gap:2px;background:linear-gradient(var(--pr),var(--pr)) content-box}
+.logo .ic s{display:block;width:5px;background:var(--ac)}
+.lt{display:flex;gap:2px}
+.lt span{font-weight:700;font-size:20px;width:22px;height:28px;display:grid;place-items:center;color:var(--ink)}
+.spin{width:56px;height:56px;border-radius:50%;border:5px solid var(--ln);border-top-color:var(--pr);border-left-color:var(--pr);animation:sp .9s linear infinite;margin:0 auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.center{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px}
+.toast{position:absolute;left:16px;right:16px;bottom:90px;background:var(--ink);color:var(--wh);border-radius:12px;padding:12px 14px;font-size:14px;animation:pop .3s}
+.empty{width:120px;height:120px;border-radius:50%;background:var(--ps);display:grid;place-items:center;margin:8px auto 0}
+.empty div{width:44px;height:60px;background:var(--pr);border-radius:4px;box-shadow:inset 8px 0 0 #2B4677}
+</style>
+</head>
+<body>
+<div class="app" id="app"><main id="m"><p>Loading Shelfie…</p></main></div>
+<script>
+{
+const C={sh:'#E2AE4A',ah:'#7A6E62',st:'#A8312E',sb:'#5E7A3A',ll:'#5E7A3A'};
+const S={screen:'welcome',arg:null,banner:'',
+ list:[{id:'sh',t:'The Secret History',a:'Donna Tartt',p:347,n:559},{id:'ah',t:'Atomic Habits',a:'James Clear',p:120,n:300}],
+ finished:['Norwegian Wood','Circe','Educated','The Midnight Library'],tab:'reading',
+ search:'',pick:'st',genre:'all',weeks:2,req:null,err:'',val:''};
+const catalog=[{id:'st',t:'The Stranger',a:'Albert Camus',n:123},{id:'sb',t:'The Stranger Beside Me',a:'Ann Rule',n:480}];
+const avail=[{id:'ll',t:'A Little Life',a:'Hanya Yanagihara',from:'Rumi K',g:'fiction'},{id:'st',t:'The Stranger',a:'Albert Camus',from:'Lana M',g:'fiction'}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const m=document.getElementById('m'),app=document.getElementById('app');
+const ico={home:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',list:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6"/>',browse:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
+const navOn={home:'home',mylist:'list',add:'list',progress:'list',browse:'browse',request:'browse',lent:'browse',profile:'profile'};
+const logo=()=>`<div class="logo"><div class="ic"><s style="height:70%"></s><s style="height:100%"></s><s style="height:55%"></s></div><div class="lt">${[...'shelfie'].map((l,i)=>`<span style="background:${['#E2AE4A','#3C5E9A','#DCE6F2','#5E7A3A','#7A6E62','#E2AE4A','#A8312E'][i]};color:${[1,3,4,6].includes(i)?'#FFFDF8':'#1E1A17'};transform:rotate(${[-3,2,-2,3,-1,2,-3][i]}deg)">${l}</span>`).join('')}</div></div>`;
+const pct=b=>Math.round(b.p/b.n*100);
+const book=id=>S.list.find(b=>b.id===id);
+const ban=()=>S.banner?`<div class="ban" role="status"><i></i><div>${esc(S.banner)}</div></div>`:'';
+const back=(to,label='&lt; Back')=>`<button class="back" data-go="${to}">${label}</button>`;
+const views={
+welcome:()=>`<div class="center">${logo().replace('class="logo"','class="logo" style="justify-content:center"')}<div class="shelf" style="margin:10px 8px"><div style="background:#5E7A3A"></div><div style="background:#A8312E"></div><div style="background:#7A6E62"></div></div><h1>Your shelf, shared.</h1><p class="mut" style="font-size:15px;margin:0">Track what you read and borrow books from friends instead of buying them.</p><button class="btn" data-go="home">Get started</button></div>`,
+home:()=>{const b=S.list[0];return `${ban()}${logo()}<h1>Good Afternoon, Sara.</h1><p class="lab">Currently reading</p>
+<div class="card hero big"><div class="cov" style="background:${C[b.id]}"></div><div><div class="t">${esc(b.t)}</div><div class="d">${esc(b.a)} · page ${b.p} of ${b.n}</div></div></div>
+<div class="bar"><i style="width:${pct(b)}%"></i></div><button class="btn" data-go="progress" data-arg="${b.id}">Update progress</button>
+<div style="display:flex;justify-content:space-between"><p class="lab">Your shelf</p><button class="back" style="color:var(--pr);font-size:12px;font-weight:600;letter-spacing:.06em;min-height:0" data-go="mylist">SEE ALL</button></div>
+<div class="shelf"><div style="background:#5E7A3A"></div><div style="background:#A8312E"></div><div style="background:#7A6E62"></div></div>`},
+mylist:()=>`${back('home')}<h1>My Reading List</h1><div class="chips"><button class="chip ${S.tab==='reading'?'on':''}" data-tab="reading">Reading · ${S.list.length}</button><button class="chip ${S.tab==='finished'?'on':''}" data-tab="finished">Finished · ${S.finished.length}</button></div>
+${S.tab==='reading'?S.list.map(b=>`<button class="row" data-go="progress" data-arg="${b.id}"><div class="sw" style="background:${C[b.id]}"></div><div><div style="font-weight:600">${esc(b.t)}</div><div class="d">${esc(b.a)} · page ${b.p} of ${b.n}</div></div><span class="chev">›</span></button>`).join(''):S.finished.map(t=>`<div class="row" style="cursor:default"><div class="sw" style="background:var(--ln)"></div><div style="font-weight:600">${esc(t)}</div></div>`).join('')}
+<button class="btn" data-go="add">Add a Book</button><button class="btn sec" data-tab="${S.tab==='reading'?'finished':'reading'}">${S.tab==='reading'?'View Finished Books':'View Reading'}</button>`,
+add:()=>{const q=S.search.trim().toLowerCase();const r=catalog.filter(c=>!q||c.t.toLowerCase().includes(q)||c.a.toLowerCase().includes(q));const p=catalog.find(c=>c.id===S.pick);const has=p&&book(p.id);
+return `${back('mylist')}<h1>Add a Book</h1><div><p class="lab" style="margin-bottom:8px">Search by title</p><input class="in" id="q" placeholder="Title or author" value="${esc(S.search)}" autocomplete="off"></div><p class="lab">Matching books</p>
+${r.length?r.map(c=>`<button class="row ${S.pick===c.id?'sel':''}" data-pick="${c.id}"><div class="sw" style="background:${C[c.id]}"></div><div><div style="font-weight:600">${esc(c.t)}</div><div class="d">${esc(c.a)} · ${c.n} pages</div></div></button>`).join(''):'<p class="mut">No matching books. Try another title.</p>'}
+<button class="btn" id="addb" ${!p||has?'disabled':''}>${p?(has?'Already on your list':'Add '+esc(p.t)):'Choose a book'}</button>`},
+progress:()=>{const b=book(S.arg);return `${back('home')}${ban()}<div class="card big"><div class="cov" style="background:${C[b.id]}"></div><div><div class="t" style="font-size:22px">${esc(b.t)}</div><div class="mut" style="font-size:15px">${esc(b.a)} · ${b.n} pages</div></div></div>
+<div style="text-align:center"><b style="font-size:28px">${b.p}</b> <span style="font-size:16px">of ${b.n} pages</span></div><div class="bar"><i style="width:${pct(b)}%"></i></div>
+<div><label class="lab" for="pg" style="display:block;margin-bottom:8px">Current page</label><input class="in ${S.err?'bad':''}" id="pg" inputmode="numeric" value="${esc(S.val||b.p)}" aria-invalid="${!!S.err}">${S.err?`<div class="err" role="alert"><b>!</b>${esc(S.err)}</div>`:''}</div>
+<button class="btn" id="save">Save Progress</button><p class="mut" style="text-align:center;margin:0">Your new page shows on Home</p>`},
+browse:()=>{const r=avail.filter(a=>S.genre==='all'||a.g===S.genre);return `<h1>Browse Books</h1><div><p class="lab" style="margin-bottom:8px">Search</p><input class="in" placeholder="Title or Author" id="bs"></div>
+<div class="chips">${['all','fiction','study'].map(g=>`<button class="chip ${S.genre===g?'on':''}" data-genre="${g}">${g}</button>`).join('')}</div>
+${r.length?`<p class="lab">Available now</p>`+r.map(a=>`<button class="row" data-go="request" data-arg="${a.id}"><div class="sw" style="background:${C[a.id]}"></div><div><div style="font-weight:600">${esc(a.t)}</div><div class="d">${esc(a.a)} · from ${esc(a.from)}</div></div><span class="chev">›</span></button>`).join(''):
+`<div class="empty"><div></div></div><div style="text-align:center"><b>No ${esc(S.genre)} books yet</b><p class="mut" style="margin:6px 0 0">Nobody has shared one yet. Try another genre, or check back soon.</p></div><button class="btn" data-genre="all">Show all books</button>`}`},
+request:()=>{const a=avail.find(x=>x.id===S.arg);return `${back('browse')}<h1>Request a Book</h1><div class="card big"><div class="cov" style="background:${C[a.id]}"></div><div><div class="t">${esc(a.t)}</div><div class="d">${esc(a.a)} · shared by ${esc(a.from)}</div></div></div>
+<p class="lab">Borrow for</p><div class="chips">${[1,2,3].map(w=>`<button class="chip ${S.weeks===w?'on':''}" data-weeks="${w}">${w} week${w>1?'s':''}</button>`).join('')}</div>
+<button class="btn" id="send">Send Request</button><p class="mut" style="text-align:center;margin:0">${esc(a.from.split(' ')[0])} usually replies within a day</p>`},
+sending:()=>{const a=avail.find(x=>x.id===S.arg);return `<div class="center"><div class="spin" aria-hidden="true"></div><h1 style="font-size:22px">Sending your request…</h1><p class="mut" style="font-size:15px;margin:0">Asking ${esc(a.from.split(' ')[0])} if you can borrow<br>${esc(a.t)} for ${S.weeks} week${S.weeks>1?'s':''}</p></div>`},
+lent:()=>{const r=S.req;return `${ban()}<h1>Lent Book Status</h1><p class="lab">You're borrowing</p>
+${r?`<div class="row" style="cursor:default"><div class="sw" style="background:${C[r.id]}"></div><div><div style="font-weight:600">${esc(r.t)}</div><div class="d">Waiting for ${esc(r.from)}. to reply · ${r.w} week${r.w>1?'s':''}</div></div></div>`:'<p class="mut">Nothing yet. Browse to borrow a book.</p>'}
+<p class="lab">You lent</p><div class="card"><div class="cov" style="background:${C.ll}"></div><div><div class="t">A Little Life</div><div class="d">Lent to Rumi · due 30 Dec</div></div></div>
+<div class="bar"><i style="width:29%"></i></div><p class="mut" style="text-align:center;margin:-6px 0 0">Rumi is on page 210 of 720</p>
+<button class="btn sec" id="remind">Send Rumi a Reminder</button><button class="btn" data-go="home">Back to Home</button>`},
+profile:()=>`<h1>Profile</h1><div class="card"><div style="width:56px;height:56px;border-radius:50%;background:var(--ps);display:grid;place-items:center;font-weight:700;color:var(--pr);font-size:22px">S</div><div><div class="t">Sara</div><div class="mut">Student reader</div></div></div>
+<div class="card" style="justify-content:space-around;text-align:center"><div><b style="font-size:22px">${S.list.length}</b><div class="mut">Reading</div></div><div><b style="font-size:22px">${S.finished.length}</b><div class="mut">Finished</div></div><div><b style="font-size:22px">1</b><div class="mut">Lent</div></div></div>
+<p class="lab">Currently reading</p><p class="mut" style="margin:-6px 0 0">Friends who lent you a book can see how far you are.</p>
+${S.list.map(b=>{const lender=b.id==='st'?'Lana M.':'';return `<div class="card" style="flex-direction:column;align-items:stretch;gap:10px"><div style="display:flex;gap:14px;align-items:center"><div class="sw" style="width:34px;height:48px;flex:none;background:${C[b.id]}"></div><div style="flex:1"><div style="font-weight:600">${esc(b.t)}</div><div class="d">${lender?'Borrowed from '+esc(lender):'Your own copy'} · page ${b.p} of ${b.n}</div></div><b style="color:var(--pr)">${pct(b)}%</b></div><div class="bar"><i style="width:${pct(b)}%"></i></div>${lender?`<div class="mut">${esc(lender.split(' ')[0])} can see this progress</div>`:''}</div>`}).join('')}`
+};
+function render(){
+ m.innerHTML=views[S.screen]();
+ let nv=app.querySelector('nav');
+ const showNav=!['welcome','sending'].includes(S.screen);
+ if(showNav){if(!nv){nv=document.createElement('nav');app.appendChild(nv)}
+  const on=navOn[S.screen];nv.innerHTML=[['home','Home','home'],['list','My List','mylist'],['browse','Browse','browse'],['profile','Profile','profile']].map(([k,l,g])=>`<button class="${on===k?'on':''}" data-go="${g}" aria-label="${l}"><svg viewBox="0 0 24 24">${ico[k]}</svg>${l}</button>`).join('')}
+ else if(nv)nv.remove();
+ m.scrollTop=0;
+}
+function go(s,arg,banner=''){S.screen=s;if(arg!==undefined)S.arg=arg;S.banner=banner;S.err='';S.val='';render()}
+function toast(t){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;app.appendChild(d);setTimeout(()=>d.remove(),2200)}
+app.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.go){go(t.dataset.go,t.dataset.arg);return}
+ if(t.dataset.tab){S.tab=t.dataset.tab;render();return}
+ if(t.dataset.genre){S.genre=t.dataset.genre;render();return}
+ if(t.dataset.weeks){S.weeks=+t.dataset.weeks;render();return}
+ if(t.dataset.pick){S.pick=t.dataset.pick;render();return}
+ if(t.id==='addb'){const c=catalog.find(x=>x.id===S.pick);S.list.push({id:c.id,t:c.t,a:c.a,p:0,n:c.n});go('progress',c.id,`Added: ${c.t} is now on your Reading List`);return}
+ if(t.id==='save'){const b=book(S.arg),v=document.getElementById('pg').value.trim(),n=Number(v);
+  if(!/^\d+$/.test(v)||n<1||n>b.n){S.err=`Use a page between 1 and ${b.n}.`;S.val=v;S.banner='';render();document.getElementById('pg').focus();return}
+  b.p=n;const i=S.list.indexOf(b);S.list.splice(i,1);S.list.unshift(b);go('home',undefined,`Saved: ${b.t} · page ${n} of ${b.n}`);return}
+ if(t.id==='send'){const a=avail.find(x=>x.id===S.arg);S.req={id:a.id,t:a.t,from:a.from,w:S.weeks};go('sending');setTimeout(()=>go('lent',undefined,`Request sent: ${a.t}\n${a.from}. · ${S.weeks} week${S.weeks>1?'s':''}`),1600);return}
+ if(t.id==='remind'){toast('Reminder sent to Rumi');return}
+});
+app.addEventListener('input',e=>{if(e.target.id==='q'){S.search=e.target.value;const p=e.target.selectionStart;render();const q=document.getElementById('q');q.focus();q.setSelectionRange(p,p)}});
+render();
+}
+</script>
+</body>
+</html>
